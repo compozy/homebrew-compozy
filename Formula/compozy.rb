@@ -1,26 +1,26 @@
 class Compozy < Formula
   desc "Create, automate, and supervise agent work"
   homepage "https://compozy.com"
-  version "0.8.16"
+  version "0.8.17"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/compozy/compozy/releases/download/v0.8.16/compozy_darwin_arm64.tar.gz"
-      sha256 "6a0dd5286417b9addd70b95074d2323111dd634f52fc2cd5ed7cf27cd956e3b8"
+      url "https://github.com/compozy/compozy/releases/download/v0.8.17/compozy_darwin_arm64.tar.gz"
+      sha256 "b28dea79ef9b53a6b79626c8d58668bbfd3029c718fde7081d1292f063a92ea5"
     else
-      url "https://github.com/compozy/compozy/releases/download/v0.8.16/compozy_darwin_x86_64.tar.gz"
-      sha256 "e99e69f4f85b6ab77f286dfd56da6aa232c160ffe44125fe3b3e40942942301d"
+      url "https://github.com/compozy/compozy/releases/download/v0.8.17/compozy_darwin_x86_64.tar.gz"
+      sha256 "43bfbaa53353f8cb7c42cf47dbf7d27562405faa49994c824027a7d1dd04efdc"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/compozy/compozy/releases/download/v0.8.16/compozy_linux_arm64.tar.gz"
-      sha256 "b8410ee22a37f13df4722c91d8b74b074cf2b9d5fc9b28d973f2845643a97947"
+      url "https://github.com/compozy/compozy/releases/download/v0.8.17/compozy_linux_arm64.tar.gz"
+      sha256 "f3ab43b6ceb231a41fda4f6586e838ebc5b33d18033d67fb6937eed92e0c8d3e"
     else
-      url "https://github.com/compozy/compozy/releases/download/v0.8.16/compozy_linux_x86_64.tar.gz"
-      sha256 "a21148315674b40f9ae120458698f9f1c0b50f0ce71f1d0bef79d72a4d4d62da"
+      url "https://github.com/compozy/compozy/releases/download/v0.8.17/compozy_linux_x86_64.tar.gz"
+      sha256 "e02ae50dba9af84433a3f07a249b4aee7fdfde4573ff41574c883550733ca0ce"
     end
   end
 
