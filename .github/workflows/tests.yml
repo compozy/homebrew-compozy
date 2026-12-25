@@ -25,5 +25,7 @@ jobs:
           brew test compozy/compozy/compozy
       - name: Audit the remaining casks
         working-directory: ${{ steps.brew.outputs.repository-path }}
-        continue-on-error: true
-        run: brew audit --cask Casks/*.rb
+        run: |
+          for path in Casks/*.rb; do
+            brew audit --cask "compozy/compozy/$(basename "$path" .rb)"
+          done
