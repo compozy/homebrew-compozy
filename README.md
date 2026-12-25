@@ -1,21 +1,35 @@
-# Homebrew Tap for Compozy
+# CompozyOS for Homebrew
 
-This is the official Homebrew tap for [Compozy](https://github.com/compozy/compozy).
+Install the [CompozyOS CLI](https://compozy.com/download) on macOS or Linux.
 
-## Installation
+```sh
+brew install compozy/compozy/compozy
+compozy version
+```
 
-```bash
-# Add the tap
-brew tap compozy/compozy
+## Replace the old cask
 
-# Install Compozy
-brew install --cask compozy
+The last `compozy` cask contains version 0.2.4. It uses a different runtime and database format.
+Homebrew cannot migrate your v0.2 data. Read the [migration guide](https://github.com/compozy/compozy/blob/main/MIGRATION_GUIDE.md) before you change the installation.
 
-Available Packages
+1. Copy your home and workspace `.compozy` directories to a safe location.
+2. Follow the v0.2 instructions in the migration guide.
+3. Remove the old cask and install the formula.
 
-- compozy - Next-level Agentic Orchestration Platform
+```sh
+brew uninstall --cask compozy
+brew install compozy/compozy/compozy
+compozy version
+```
 
-About
+## Upgrade the formula
 
-This tap is automatically maintained by GoReleaser.
+```sh
+brew upgrade compozy/compozy/compozy
+```
+
+## Remove the formula
+
+```sh
+brew uninstall compozy/compozy/compozy
 ```
