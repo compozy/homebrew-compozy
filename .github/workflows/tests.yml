@@ -4,12 +4,28 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@master
-      - name: Test casks
-        run: brew audit --cask Casks/*.rb || true
+      - name: Set up Homebrew and the tap
+        id: brew
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c
+        with:
+          stable: true
+      - name: Install and test the current formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          test ! -e "$(brew --repo compozy/compozy)/Casks/compozy.rb"
+          brew install compozy/compozy/compozy
+          brew test compozy/compozy/compozy
+      - name: Audit the remaining casks
+        working-directory: ${{ steps.brew.outputs.repository-path }}
+        run: |
+          for path in Casks/*.rb; do
+            brew audit --cask "compozy/compozy/$(basename "$path" .rb)"
+          done
